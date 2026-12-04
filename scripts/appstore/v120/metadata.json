@@ -17,7 +17,7 @@
     "slide-06.png",
     "slide-08.png"
   ],
-  "reviewNotes": "TT Calendar v1.1.0 update to the approved v1.0.0. What's new: UI in 8 languages, a guided onboarding tour, data import from TickTick (user picks their own CSV backup file) and Todoist (user pastes their own API token in Settings; token is used once and never stored), security hardening for the optional desktop companion.\n\nApp behavior (unchanged from approved v1.0.0):\n- Local-first personal calendar + to-dos + key dates. No account system, no IAP, no ads.\n- Optional sync uses the user's own private GitHub repository (their PAT, stored only on their device).\n- No demo account needed; all features work offline with local data.",
+  "reviewNotes": "TT Calendar v1.2.0 update to the approved v1.1.0.\n\nWhat's new in v1.2.0: refreshed store presentation only — unified app name \"TT Calendar\" across all 8 storefront languages and updated marketing text/screenshots. No new features, no behavior changes, same app binary capabilities as the approved v1.1.0.\n\nApp behavior (unchanged from approved v1.1.0):\n- Local-first personal calendar + to-dos. No account system, no IAP, no ads.\n- Data import: the user picks their own TickTick CSV backup file, or pastes their own Todoist API token in Settings (used once, never stored).\n- Optional sync uses the user's own private GitHub repository (their PAT, stored only on their device).\n- No demo account needed; all features work offline with local data.",
   "locales": {
     "zh-Hans": {
       "name": "TT Calendar",
