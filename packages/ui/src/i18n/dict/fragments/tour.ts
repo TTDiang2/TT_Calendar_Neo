@@ -9,7 +9,7 @@ export const tour = {
     /** 欢迎屏（语言选择确认后、主界面前的独立一屏） */
     welcome: {
       title: '欢迎使用 TT Calendar',
-      body: '一本认真打磨的日历：日程、待办、重要日、农历与统计分析，全部数据只存在你的设备上。',
+      body: '一本认真打磨的日历：日程、待办、倒数日、农历与统计分析，全部数据只存在你的设备上。',
       startTour: '开始 30 秒导览',
       skip: '先随便看看',
     },
@@ -30,7 +30,7 @@ export const tour = {
       s2dTitle: '四个主入口',
       s2dBody: '顶部这排是日历/待办/分析/小组件；左侧栏常驻图层与设置，右侧是当日详情。',
       s3Title: '日历的多种视图',
-      s3Body: '月、日、年、重要日（电脑版另有周视图），点这里随时切换。',
+      s3Body: '月、日、年、倒数日（电脑版另有周视图），点这里随时切换。',
       s3dTitle: '周视图',
       s3dBody: '电脑版独有的周视图：一屏看一周的日程与待办安排。',
       s4Title: '随便点一天试试',
@@ -50,7 +50,7 @@ export const tour = {
       s8dTitle: '看板视图',
       s8dBody: '电脑版独有的看板：拖动卡片在列间移动即可改变状态。',
       s9Title: '快速新建',
-      s9Body: '点右下角加号：日程、待办、重要日都从这里快速创建。',
+      s9Body: '点右下角加号：日程、待办、倒数日都从这里快速创建。',
       s10Title: '分析页：成就墙',
       s10Body: '完成的待办会积累里程碑成就，还有热力图与四象限统计。',
       s11Title: '远程同步（可选）',
@@ -70,7 +70,7 @@ export const tour = {
   en: {
     welcome: {
       title: 'Welcome to TT Calendar',
-      body: 'A calendar crafted with care: events, to-dos, key dates, lunar calendar and stats — all data stays on your device.',
+      body: 'A calendar crafted with care: events, to-dos, countdowns, lunar calendar and stats — all data stays on your device.',
       startTour: 'Take the 30-second tour',
       skip: 'Skip for now',
     },
@@ -89,7 +89,7 @@ export const tour = {
       s2dTitle: 'Four main sections',
       s2dBody: 'The top bar switches Calendar/To-dos/Analysis/Widgets; layers and settings stay in the left panel, day details on the right.',
       s3Title: 'Calendar views',
-      s3Body: 'Month, Day, Year and Key Dates (Week view on desktop) — switch anytime here.',
+      s3Body: 'Month, Day, Year and Countdowns (Week view on desktop) — switch anytime here.',
       s3dTitle: 'Week view',
       s3dBody: 'Desktop-only week view: a full week of events and to-dos at a glance.',
       s4Title: 'Tap any day',
@@ -109,7 +109,7 @@ export const tour = {
       s8dTitle: 'Kanban view',
       s8dBody: 'Desktop-only Kanban: drag cards between columns to change their status.',
       s9Title: 'Quick create',
-      s9Body: 'Tap the plus button: events, to-dos and key dates all start here.',
+      s9Body: 'Tap the plus button: events, to-dos and countdowns all start here.',
       s10Title: 'Analysis: achievement wall',
       s10Body: 'Completed to-dos build milestone achievements, plus heatmap and quadrant stats.',
       s11Title: 'Remote sync (optional)',

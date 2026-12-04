@@ -55,7 +55,7 @@ export const app = {
     startingDataServer: '正在启动数据服务…',
   },
   en: {
-    modeShort: { countdown: 'Key Date' },
+    modeShort: { countdown: 'Countdown' },
     prevPage: 'Previous page',
     nextPage: 'Next page',
     addToDate: 'Add to {date}',

@@ -44,7 +44,7 @@ export const widgetsView = {
     /** 时钟卡说明 */
     clockDesc: '实时时钟与农历',
     /** 倒数日卡说明（标题复用 terms.countdown） */
-    countdownDesc: '最近的三个重要日',
+    countdownDesc: '最近的三个倒数日',
     /** 涂色卡标题（见文件头 TODO-REVIEW：与 terms.coloring「染色」并存） */
     coloringTitle: '涂色',
     /** 涂色卡说明 */
@@ -74,7 +74,7 @@ export const widgetsView = {
     /** 点点卡空态 */
     dotsEmpty: '今天没有事件点点',
     /** 倒数日卡空态 */
-    countdownEmpty: '还没有重要日',
+    countdownEmpty: '还没有倒数日',
     /** 忙度卡横轴上「今天」的单字标记（宽度极窄） */
     busyToday: '今',
     /** 忙度柱的 hover title（date 为 ISO 日期，level 为等级数字或 —） */
@@ -88,15 +88,15 @@ export const widgetsView = {
     /** 完成概览卡的待处理计数行（n 为数字或 —） */
     statsPending: '待处理 {n}',
     /** 倒数日视图标题带选中分类时（无分类时标题用 terms.countdown） */
-    headerCategory: '重要日 · {category}',
+    headerCategory: '倒数日 · {category}',
     /** 桌面中卡片区右上角的「新建」按钮 */
     new: '新建',
     /** 左分类栏底部新建入口 / 编辑弹层新建态标题 */
-    newCountdown: '新建重要日',
+    newCountdown: '新建倒数日',
     /** 编辑弹层/右栏编辑态标题 */
-    settingsTitle: '重要日设置',
+    settingsTitle: '倒数日设置',
     /** 倒数日列表空态 */
-    emptyCountdown: '暂无重要日，点右下角 + 新建',
+    emptyCountdown: '暂无倒数日，点右下角 + 新建',
     /** 卡片状态行：当天 */
     cardToday: '🎉 就是今天',
     /** 卡片状态行：已过且开了永不过期 */
@@ -150,9 +150,9 @@ export const widgetsView = {
     /** 备注输入框 placeholder */
     notesPlaceholder: '可选',
     /** 弹层里通栏的删除按钮 */
-    deleteThis: '删除该重要日',
+    deleteThis: '删除该倒数日',
     /** 删除前 confirm() 弹窗文案 */
-    confirmDelete: '删除该重要日？',
+    confirmDelete: '删除该倒数日？',
     /** 新建态保存按钮（编辑态复用 common.save） */
     create: '创建',
   },
@@ -171,7 +171,7 @@ export const widgetsView = {
     miniCalendarDesc: 'Mini month calendar with today highlighted and event dots',
     clockTitle: 'Clock',
     clockDesc: 'Live clock with lunar date',
-    countdownDesc: 'The three nearest key dates',
+    countdownDesc: 'The three nearest countdowns',
     coloringTitle: 'Coloring',
     coloringDesc: 'Monthly fullness heatmap, swipe months',
     dotsTitle: 'Dots',
@@ -186,18 +186,18 @@ export const widgetsView = {
     coloredDays: 'days colored in month {m}',
     dotsTodayTitle: 'Dots · Today',
     dotsEmpty: 'No event dots today',
-    countdownEmpty: 'No key dates yet',
+    countdownEmpty: 'No countdowns yet',
     busyToday: 'Today',
     busyLevelTitle: '{date}: busyness {level}',
     busyEmpty: 'No forecast',
     clockLunar: 'Lunar {text}',
     statsCompleted: 'Completed',
     statsPending: 'Pending {n}',
-    headerCategory: 'Key Dates · {category}',
+    headerCategory: 'Countdowns · {category}',
     new: 'New',
-    newCountdown: 'New key date',
-    settingsTitle: 'Key Date settings',
-    emptyCountdown: 'No key dates yet — tap + at the bottom right to create one',
+    newCountdown: 'New countdown',
+    settingsTitle: 'Countdown settings',
+    emptyCountdown: 'No countdowns yet — tap + at the bottom right to create one',
     cardToday: '🎉 It\'s today',
     cardPassedForever: 'Passed · forever remembered',
     cardPassedDays: { one: 'Passed 1 day ago', other: 'Passed {n} days ago' },
@@ -224,8 +224,8 @@ export const widgetsView = {
     neverExpireLabel: 'Hide "passed" after the date',
     fieldNotes: 'Notes',
     notesPlaceholder: 'Optional',
-    deleteThis: 'Delete this key date',
-    confirmDelete: 'Delete this key date?',
+    deleteThis: 'Delete this countdown',
+    confirmDelete: 'Delete this countdown?',
     create: 'Create',
   },
 } as const
