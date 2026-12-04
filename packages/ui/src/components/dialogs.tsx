@@ -78,6 +78,8 @@ export function EventEditor({
   const [layerId, setLayerId] = useState(event?.layer_id ?? fixedLayerId ?? 'important')
   const [description, setDescription] = useState(event?.description ?? '')
   const [color, setColor] = useState(event?.color ?? '')
+  // 删除失败要看得见（此前无 onError，界面关了但库里还在）
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   const saveMut = useMutation({
     mutationFn: async () => {
@@ -110,11 +112,17 @@ export function EventEditor({
       qc.invalidateQueries({ queryKey: ['countdown'] })
       onClose()
     },
+    onError: () => setDeleteError(t('common.opFailed')),
   })
 
   return (
     <Modal title={isEdit ? t('dialogs.event.titleEdit') : t('dialogs.event.titleNew')} onClose={onClose}>
       <div className="flex flex-col gap-3">
+        {deleteError && (
+          <p className="text-sm text-red-600 bg-red-50 border border-red-100 px-3 py-2 rounded-lg" role="alert">
+            {deleteError}
+          </p>
+        )}
         <Field label={t('dialogs.event.fieldTitle')}>
           <input className="tt-input" value={title} onChange={(e) => setTitle(e.target.value)} autoFocus />
         </Field>
@@ -158,7 +166,9 @@ export function EventEditor({
         <div className="flex justify-between items-center mt-2">
           {isEdit ? (
             <button
-              onClick={() => delMut.mutate()}
+              onClick={() => {
+                if (confirm(t('dialogs.deleteEventConfirm', { title: event?.title.trim() || t('dialogs.event.fieldTitle') }))) delMut.mutate()
+              }}
               className="text-sm text-red-500 hover:underline"
             >
               {t('common.delete')}
@@ -205,6 +215,8 @@ export function ScheduleEditor({
     queryFn: () => getScheduleItems(date),
   })
   const [rows, setRows] = useState<ScheduleItem[] | null>(null)
+  // 删除失败要看得见（此前 .catch(() => {}) 静默吞掉，用户以为删掉了其实还在）
+  const [deleteError, setDeleteError] = useState<string | null>(null)
   const effective = rows ?? items
 
   const invalidate = () => {
@@ -241,17 +253,29 @@ export function ScheduleEditor({
   }
 
   const removeRow = (i: number) => {
-    setRows((prev) => {
-      const base = prev ?? items
-      const target = base[i]
-      if (target?.id) deleteScheduleItem(target.id).then(() => invalidate()).catch(() => {})
-      return base.filter((_, idx) => idx !== i)
-    })
+    // 副作用不能写在 setRows 的 updater 里：React 19 StrictMode 会调用 updater 两次，
+    // deleteScheduleItem 会被发两次（开发态双删）
+    const base = rows ?? items
+    const target = base[i]
+    setRows(base.filter((_, idx) => idx !== i))
+    if (target?.id) {
+      deleteScheduleItem(target.id)
+        .then(() => invalidate())
+        .catch(() => {
+          setDeleteError(t('common.opFailed'))
+          invalidate()
+        })
+    }
   }
 
   return (
     <Modal title={t('dialogs.schedule.titleWithDate', { date })} onClose={onClose} width={560}>
       <div className="flex flex-col gap-2">
+        {deleteError && (
+          <p className="text-sm text-red-600 bg-red-50 border border-red-100 px-3 py-2 rounded-lg" role="alert">
+            {deleteError}
+          </p>
+        )}
         {effective.length === 0 && (
           <p className="text-sm text-gray-400 text-center py-4">{t('dialogs.schedule.empty')}</p>
         )}
@@ -288,7 +312,10 @@ export function ScheduleEditor({
               onChange={(e) => setRow(i, { title: e.target.value })}
             />
             <button
-              onClick={() => removeRow(i)}
+              onClick={() => {
+                // 已保存的行点删除即落库，必须确认；未保存的新行只是移除本地行，不必打扰
+                if (!r.id || confirm(t('dialogs.deleteScheduleConfirm', { title: r.title.trim() || t('dialogs.schedule.what') }))) removeRow(i)
+              }}
               className="text-gray-400 hover:text-red-500 p-1"
               title={t('dialogs.deleteScheduleItem')}
             >

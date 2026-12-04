@@ -15,7 +15,7 @@ export const countdown = {
     bannerToday: '🎉 今天是「{name}」',
     bannerUpcoming: { other: '距离「{name}」还有 {n} 天' },
     bannerPassed: { other: '「{name}」已过 {n} 天' },
-    bannerEmpty: '暂无倒数日',
+    bannerEmpty: '暂无重要日',
     /** 固定分类的显示名（存储值保持中文常量，显示按语言映射） */
     categoryBirthday: '生日',
     categoryAnniversary: '纪念日',
@@ -31,7 +31,7 @@ export const countdown = {
     bannerToday: '🎉 Today is "{name}"',
     bannerUpcoming: { one: '1 day until "{name}"', other: '{n} days until "{name}"' },
     bannerPassed: { one: '"{name}" was 1 day ago', other: '"{name}" was {n} days ago' },
-    bannerEmpty: 'No countdowns yet',
+    bannerEmpty: 'No key dates yet',
     categoryBirthday: 'Birthday',
     categoryAnniversary: 'Anniversary',
     categoryFestival: 'Festival',

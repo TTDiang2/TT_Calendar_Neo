@@ -5,7 +5,7 @@
 export const topbar = {
   zh: {
     /** 视图模式切换（月/周/日/年/倒数日胶囊按钮） */
-    mode: { month: '月', week: '周', day: '日', year: '年', countdown: '倒数日' },
+    mode: { month: '月', week: '周', day: '日', year: '年', countdown: '重要日' },
     /** 待办子视图切换（列表/矩阵/看板/甘特/便签） */
     todoMode: { list: '列表', matrix: '矩阵', kanban: '看板', gantt: '甘特', stickies: '便签' },
     /** 上/下 period 导航按钮的 hover 提示（title 属性） */
@@ -24,7 +24,7 @@ export const topbar = {
     searchTitle: '搜索事件',
   },
   en: {
-    mode: { month: 'Month', week: 'Week', day: 'Day', year: 'Year', countdown: 'Countdowns' },
+    mode: { month: 'Month', week: 'Week', day: 'Day', year: 'Year', countdown: 'Key Dates' },
     todoMode: { list: 'List', matrix: 'Matrix', kanban: 'Kanban', gantt: 'Gantt', stickies: 'Stickies' },
     nav: {
       prevYear: 'Previous year',

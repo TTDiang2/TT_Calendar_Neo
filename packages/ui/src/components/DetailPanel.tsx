@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { CalendarClock, CalendarDays, CalendarPlus, CheckCircle2, Clock, Palette, Pencil, Sparkles, Trash2 } from 'lucide-react'
 import clsx from 'clsx'
@@ -29,12 +30,20 @@ export function DetailPanel({ day, layers, onEditEvent, onEditSchedule, onAddDot
   const lang = useLang()
   const drawer = variant === 'drawer'
   const { data: busyConfig } = useQuery({ queryKey: ['todoBusyConfig'], queryFn: getTodoBusyConfig, staleTime: 60_000 })
+  // 删除失败要看得见：三个删除 mutation 统一 onError → 报错 + 重新拉取（回滚乐观删除）
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+  const onDeleteError = () => {
+    setDeleteError(t('common.opFailed'))
+    qc.invalidateQueries({ queryKey: ['view'] })
+    qc.invalidateQueries({ queryKey: ['scheduleItems'] })
+  }
   const delMut = useMutation({
     mutationFn: (id: number) => deleteEvent(id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['view'] })
       qc.invalidateQueries({ queryKey: ['countdown'] })
     },
+    onError: onDeleteError,
   })
   const delScheduleMut = useMutation({
     mutationFn: (id: number) => deleteScheduleItem(id),
@@ -42,12 +51,14 @@ export function DetailPanel({ day, layers, onEditEvent, onEditSchedule, onAddDot
       qc.invalidateQueries({ queryKey: ['view'] })
       qc.invalidateQueries({ queryKey: ['scheduleItems'] })
     },
+    onError: onDeleteError,
   })
   const delMarkMut = useMutation({
     mutationFn: ({ layerId, date }: { layerId: string; date: string }) => deleteMark(layerId, date),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['view'] })
     },
+    onError: onDeleteError,
   })
   const toggleTodoMut = useMutation({
     mutationFn: ({ id, data }: { id: string; data: Record<string, unknown> }) => updateTodo(id, data),
@@ -97,6 +108,11 @@ export function DetailPanel({ day, layers, onEditEvent, onEditSchedule, onAddDot
         drawer ? 'w-full' : 'hidden lg:block w-72 bg-white/55 border-l border-white/60 p-4',
       )}
     >
+      {deleteError && (
+        <div className="mb-3 text-sm text-red-600 bg-red-50 border border-red-100 px-3 py-2 rounded-lg" role="alert">
+          {deleteError}
+        </div>
+      )}
       <div className="flex items-center justify-between mb-3">
         <div>
           <p className="text-[11px] text-gray-400">{t('dialogs.detail.selectedDate')}</p>
@@ -221,7 +237,10 @@ export function DetailPanel({ day, layers, onEditEvent, onEditSchedule, onAddDot
                   <span className="flex-1 text-[11px] text-gray-300">{t('dialogs.detail.noLevel')}</span>
                 )}
                 <button
-                  onClick={() => delMarkMut.mutate({ layerId: mk.layer_id, date: day.date })}
+                  onClick={() => {
+                    if (confirm(t('dialogs.detail.deleteMarkConfirm', { name: layerLabel(t, mk.layer_id, mk.display_name) })))
+                      delMarkMut.mutate({ layerId: mk.layer_id, date: day.date })
+                  }}
                   className={`p-0.5 text-gray-300 hover:text-red-500 transition flex-shrink-0 ${hoverCls}`}
                   title={t('dialogs.detail.deleteMark')}
                 >
@@ -267,7 +286,10 @@ export function DetailPanel({ day, layers, onEditEvent, onEditSchedule, onAddDot
                   <span className="text-[11px] text-gray-400">{t('dialogs.detail.marked')}</span>
                 </div>
                 <button
-                  onClick={() => delMarkMut.mutate({ layerId: mk.layer_id, date: day.date })}
+                  onClick={() => {
+                    if (confirm(t('dialogs.detail.deleteMarkConfirm', { name: layerLabel(t, mk.layer_id, mk.display_name) })))
+                      delMarkMut.mutate({ layerId: mk.layer_id, date: day.date })
+                  }}
                   className={`p-0.5 text-gray-300 hover:text-red-500 transition flex-shrink-0 ${hoverCls}`}
                   title={t('dialogs.detail.deleteMark')}
                 >
@@ -314,7 +336,10 @@ export function DetailPanel({ day, layers, onEditEvent, onEditSchedule, onAddDot
                     </button>
                     {it.id && (
                       <button
-                        onClick={() => delScheduleMut.mutate(it.id!)}
+                        onClick={() => {
+                          if (confirm(t('dialogs.deleteScheduleConfirm', { title: it.title.trim() || t('dialogs.schedule.what') })))
+                            delScheduleMut.mutate(it.id!)
+                        }}
                         className="p-1 text-gray-400 hover:text-red-500"
                         title={t('dialogs.deleteScheduleItem')}
                       >
@@ -360,7 +385,10 @@ export function DetailPanel({ day, layers, onEditEvent, onEditSchedule, onAddDot
                         <Pencil size={12} />
                       </button>
                       <button
-                        onClick={() => ev.id && delMut.mutate(ev.id)}
+                        onClick={() => {
+                          if (ev.id && confirm(t('dialogs.deleteEventConfirm', { title: ev.title.trim() || t('dialogs.event.fieldTitle') })))
+                            delMut.mutate(ev.id)
+                        }}
                         className="p-1 text-gray-400 hover:text-red-500"
                         title={t('common.delete')}
                       >

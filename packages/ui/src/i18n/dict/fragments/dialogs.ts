@@ -35,6 +35,10 @@ export const dialogs = {
     editSchedule: '编辑日程',
     /** 删除单条日程按钮的 title（日程编辑器行内 + 详情面板共用） */
     deleteScheduleItem: '删除这条日程',
+    /** 删除事件确认弹层文案（事件编辑器删除按钮 + 详情面板共用），{title} 为事件标题 */
+    deleteEventConfirm: '删除事件「{title}」？',
+    /** 删除单条日程确认弹层文案（日程编辑器行内 + 详情面板共用），{title} 为日程标题 */
+    deleteScheduleConfirm: '删除日程「{title}」？',
 
     /** ── 事件编辑器（EventEditor，新建/编辑两态） ────────── */
     event: {
@@ -198,6 +202,8 @@ export const dialogs = {
       marked: '已标记',
       /** 删除标记按钮的 title（graded/solid 两处共用） */
       deleteMark: '删除标记',
+      /** 删除标记确认弹层文案，{name} 为图层显示名 */
+      deleteMarkConfirm: '删除「{name}」在这天的标记？',
       /** 日程分区右上「编辑全部日程」按钮的 title + 文本前缀 */
       editAllSchedule: '编辑全部日程',
       /** 无起止时间的日程条时间列兜底词 */
@@ -245,6 +251,8 @@ export const dialogs = {
     hiddenSuffix: ' (hidden)',
     editSchedule: 'Edit schedule',
     deleteScheduleItem: 'Delete this schedule item',
+    deleteEventConfirm: 'Delete event "{title}"?',
+    deleteScheduleConfirm: 'Delete schedule item "{title}"?',
 
     event: {
       titleEdit: 'Edit event',
@@ -341,6 +349,7 @@ export const dialogs = {
       noLevel: 'No level marked',
       marked: 'Marked',
       deleteMark: 'Delete mark',
+      deleteMarkConfirm: 'Delete the "{name}" mark on this day?',
       editAllSchedule: 'Edit all schedule',
       allDay: 'All day',
       eventsCount: 'Events ({n})',

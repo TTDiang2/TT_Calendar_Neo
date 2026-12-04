@@ -206,19 +206,24 @@ html, body, #root {
   .tt-row-enter { animation: none; }
 }
 
-.tt-input {
-  width: 100%;
-  padding: 6px 10px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  font-size: 14px;
-  background: rgba(255, 255, 255, 0.85);
-  color: #1f2937;
-  transition: border-color 0.15s;
-}
-.tt-input:focus {
-  outline: none;
-  border-color: var(--color-accent);
+/* 必须放进 @layer components：未分层的作者样式会压过 Tailwind utilities 层，
+   .tt-input 的 width:100% 一旦盖掉行内 w-[90px] 等显式宽度，flex-1 的标题输入框
+   会被压缩到 min-content（实测 22px，20261027 UX 审计 U-003） */
+@layer components {
+  .tt-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #1f2937;
+    transition: border-color 0.15s;
+  }
+  .tt-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
 }
 
 /* 待办新建/切换行进入动画 */

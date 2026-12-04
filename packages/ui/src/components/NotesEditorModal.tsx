@@ -32,17 +32,9 @@ export function NotesEditorModal({
     }
   }, [open, initialValue])
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        onClose(draft)
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, draft, onClose])
+  // Esc 由 Modal 统一接管（20261027 UX 审计 F-006）：Modal 在 document 上以 capture
+  // 监听并 stopPropagation，本组件原先挂在 window 冒泡阶段的 handler 收不到事件、已成死代码。
+  // Modal 的 onClose={() => onClose(draft)} 与原语义等价（Esc = 保存并关闭）。
 
   if (!open) return null
 

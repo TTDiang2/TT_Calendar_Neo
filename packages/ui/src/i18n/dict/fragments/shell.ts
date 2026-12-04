@@ -22,7 +22,7 @@ export const shell = {
     /** 无分组（group 为空）图层的兜底分组名 */
     groupOther: '其他',
     /** 侧栏底部倒计时卡片的小标题 */
-    countdownLabel: '倒计时',
+    countdownLabel: '重要日',
     /** 「新建图层」：树底入口按钮 + 对话框标题，两处共用 */
     createLayer: '新建图层',
     /** 新建图层对话框各 Field 标签 */
@@ -92,7 +92,7 @@ export const shell = {
     navHeading: 'Navigation',
     kind: { color: 'Colors', dot: 'Dots' },
     groupOther: 'Other',
-    countdownLabel: 'Countdown',
+    countdownLabel: 'Key Date',
     createLayer: 'New layer',
     field: {
       layerKind: 'Layer type',
