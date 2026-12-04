@@ -38,7 +38,7 @@ function api(method, path, body) {
   return out
 }
 
-const ver = (api('GET', `/v1/appStoreVersions/${VERSION_ID}?limit=1`).data)
+const ver = api('GET', `/v1/appStoreVersions/${VERSION_ID}`).data
   ?? (api('GET', `/v1/apps/${APP_ID}/appStoreVersions?limit=20`).data ?? []).find((v) => v.attributes.versionString === '1.2.0')
 const state = ver.attributes.appStoreState
 console.log('1.2.0 state:', state)
